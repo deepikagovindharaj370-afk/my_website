@@ -1,0 +1,15 @@
+const body=document.body;
+const themeToggle=document.getElementById('themeToggle');
+const savedTheme=localStorage.getItem('dg-theme');
+if(savedTheme==='light') body.classList.add('light');
+themeToggle.textContent=body.classList.contains('light')?'☾':'☼';
+themeToggle.addEventListener('click',()=>{body.classList.toggle('light');const light=body.classList.contains('light');themeToggle.textContent=light?'☾':'☼';localStorage.setItem('dg-theme',light?'light':'dark')});
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.section-head,.skill-card,.project-card,.experience-card,.timeline-item,.cert,.contact-form,.about-intro,.stats').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+const sections=[...document.querySelectorAll('main section[id]')];
+window.addEventListener('scroll',()=>{let current='home';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-130)current=s.id});nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))});
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent('Portfolio contact from '+f.get('name'));const bodyText=encodeURIComponent('Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\n\n'+f.get('message'));window.location.href='mailto:deepikagovindharaj@370gmail.com?subject='+subject+'&body='+bodyText});
